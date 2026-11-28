@@ -8,6 +8,10 @@ This repository is the **public technical documentation and engineering portfoli
 
 [Português (Brasil)](README.pt-BR.md)
 
+**Official website:** [https://soc-core.com/](https://soc-core.com/)
+
+Explore the SOC CORE platform and its capabilities on our official website.
+
 ---
 
 ## Why SOC CORE
