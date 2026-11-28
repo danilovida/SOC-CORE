@@ -8,6 +8,10 @@ Este repositório é a **documentação técnica pública e portfólio de engenh
 
 [English](README.md)
 
+**Site oficial:** [https://soc-core.com/](https://soc-core.com/)
+
+Conheça a plataforma SOC CORE e suas funcionalidades em nosso site oficial.
+
 ---
 
 ## Por que SOC CORE
