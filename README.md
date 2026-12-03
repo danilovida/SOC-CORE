@@ -223,6 +223,10 @@ The defense-in-depth workflow includes:
 **Operational boundary:** automatic isolation is limited to eligible authorized endpoints; infrastructure servers and the SOC platform host are not intended targets. Security controls reduce risk but do not eliminate false positives or guarantee containment success. Production identities, exact rules, secrets, tickets and deployment details are not published.
 
 
+### Infrastructure Redundancy
+
+SOC CORE has a dedicated redundancy server as part of its operational resilience strategy.
+
 ### Platform Protection — Automated Antivirus Scan Scheduling
 
 SOC CORE integrates **Microsoft Defender for Endpoint for Linux** as part of its platform self-protection and operational hardening practices.
