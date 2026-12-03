@@ -204,6 +204,10 @@ A arquitetura de proteção em camadas contempla:
 **Limite operacional:** o isolamento automático fica restrito aos endpoints elegíveis e autorizados; servidores de infraestrutura e o servidor do SOC não são alvos previstos. Os controles reduzem riscos, mas não eliminam falsos positivos nem garantem sucesso da contenção. Identidades, regras exatas, credenciais, chamados e detalhes de implantação não são publicados.
 
 
+### Redundância da Infraestrutura
+
+O SOC CORE possui um servidor dedicado de redundância como parte de sua estratégia de resiliência operacional.
+
 ### Proteção da Plataforma — Agendamento Automatizado de Verificações Antivírus
 
 O SOC CORE integra o **Microsoft Defender for Endpoint para Linux** como parte das práticas de autoproteção e hardening operacional da plataforma.
