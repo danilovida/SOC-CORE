@@ -204,6 +204,20 @@ A arquitetura de proteção em camadas contempla:
 **Limite operacional:** o isolamento automático fica restrito aos endpoints elegíveis e autorizados; servidores de infraestrutura e o servidor do SOC não são alvos previstos. Os controles reduzem riscos, mas não eliminam falsos positivos nem garantem sucesso da contenção. Identidades, regras exatas, credenciais, chamados e detalhes de implantação não são publicados.
 
 
+### Proteção da Plataforma — Agendamento Automatizado de Verificações Antivírus
+
+O SOC CORE integra o **Microsoft Defender for Endpoint para Linux** como parte das práticas de autoproteção e hardening operacional da plataforma.
+
+- Verificações rápidas (Quick Scan) recorrentes e verificações completas (Full Scan) periódicas, com agendamento configurável para evitar duplicidade de verificações programadas.
+- Operação com controle de recursos, preservando as proteções existentes de processamento e memória.
+- Manutenção antivírus programada sem desativar a proteção em tempo real ou a detecção e resposta de endpoints (EDR).
+- Registro de execução para acompanhamento e verificação operacional.
+- Agendamento persistente após reinicializações, condicionado à disponibilidade do serviço e do equipamento.
+
+**Status de validação:** o agendamento recorrente foi configurado e o serviço de agendamento foi verificado como ativo em ambiente autorizado. A conclusão do primeiro ciclo programado ainda será verificada.
+
+> A documentação pública não divulga janelas reais de verificação, identificadores de infraestrutura, limites de recursos, exclusões de antivírus, comandos ou configurações específicas de implantação.
+
 ---
 
 ### Risk Intelligence — Priorização de Vulnerabilidades
