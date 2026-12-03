@@ -223,6 +223,20 @@ The defense-in-depth workflow includes:
 **Operational boundary:** automatic isolation is limited to eligible authorized endpoints; infrastructure servers and the SOC platform host are not intended targets. Security controls reduce risk but do not eliminate false positives or guarantee containment success. Production identities, exact rules, secrets, tickets and deployment details are not published.
 
 
+### Platform Protection — Automated Antivirus Scan Scheduling
+
+SOC CORE integrates **Microsoft Defender for Endpoint for Linux** as part of its platform self-protection and operational hardening practices.
+
+- Recurring quick scans and periodic full scans, with configurable scheduling to avoid duplicate scheduled scans.
+- Resource-aware operation that preserves existing processing and memory safeguards.
+- Scheduled antivirus maintenance without disabling real-time protection or endpoint detection and response (EDR).
+- Execution logging to support operational review and verification.
+- Persistent scheduling across system restarts, subject to service and host availability.
+
+**Validation status:** the recurring schedule has been configured and its scheduling service verified as active in an authorized environment. Completion of the first scheduled scan cycle remains to be verified.
+
+> Public documentation excludes actual scan windows, infrastructure identifiers, resource limits, antivirus exclusions, commands and deployment-specific configurations.
+
 ---
 
 ## Conceptual Architecture
