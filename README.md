@@ -14,6 +14,37 @@ Explore the SOC CORE platform and its capabilities on our official website.
 
 ---
 
+**SOC CORE — Unified Cybersecurity Operations Platform.** An integration-first platform for security operations, risk prioritization, threat intelligence, local AI-assisted analysis and controlled incident response. Microsoft Defender is the most extensively documented response integration today; vendor neutrality is an architectural objective, not a claim of validated support for every vendor. Complementary modules extend existing security tools rather than claiming full feature parity with dedicated products.
+
+[Capability and validation matrix](docs/CAPABILITIES.md) · [SOC CORE AI architecture](docs/SOC-CORE-AI.md) · [Public documentation terms](TERMS.md)
+
+## Conceptual Architecture
+
+```mermaid
+flowchart LR
+    A[Cloud / SaaS] --> I[Integration Layer]
+    B[SIEM / XDR / EDR] --> I
+    C[Identity Platforms] --> I
+    D[Network / Syslog] --> I
+    E[Applications / APIs] --> I
+    F[Threat Intelligence] --> I
+
+    I --> N[Normalization]
+    N --> C1[Correlation Engine]
+    C1 --> E1[Context & Enrichment]
+    E1 --> R[Risk Assessment]
+    R --> AI[AI-Assisted Analysis]
+
+    AI --> IR[Analyst review]
+    R --> P[Deterministic policy and authorization]
+    P --> SOAR[Controlled automation]
+    AI --> D1[Dashboards & Operations]
+```
+
+The public architecture is intentionally conceptual. Production topology, credentials, internal addressing, customer information and implementation-specific details are not published.
+
+---
+
 ## Why SOC CORE
 
 Security environments are rarely built around a single vendor.
@@ -225,7 +256,7 @@ The defense-in-depth workflow includes:
 
 ### Infrastructure Redundancy
 
-SOC CORE has a dedicated redundancy server as part of its operational resilience strategy.
+SOC CORE includes dedicated redundancy infrastructure as part of its resilience strategy. Recovery procedures, backup integrity and restoration exercises are separate validation activities. This statement does not establish automatic failover, high availability, a tested disaster-recovery SLA or any specific RPO/RTO. Production topology and recovery configurations remain private.
 
 ### Platform Protection — Automated Antivirus Scan Scheduling
 
@@ -237,35 +268,9 @@ SOC CORE integrates **Microsoft Defender for Endpoint for Linux** as part of its
 - Execution logging to support operational review and verification.
 - Persistent scheduling across system restarts, subject to service and host availability.
 
-**Validation status:** the recurring schedule has been configured and its scheduling service verified as active in an authorized environment. Completion of the first scheduled scan cycle remains to be verified.
+**Validation status:** the recurring schedule has been configured and its scheduling service verified as active in an authorized environment. Successful quick and full scan executions have been observed in an authorized environment; recurring schedule effectiveness and coverage remain subject to operational monitoring.
 
 > Public documentation excludes actual scan windows, infrastructure identifiers, resource limits, antivirus exclusions, commands and deployment-specific configurations.
-
----
-
-## Conceptual Architecture
-
-```mermaid
-flowchart LR
-    A[Cloud / SaaS] --> I[Integration Layer]
-    B[SIEM / XDR / EDR] --> I
-    C[Identity Platforms] --> I
-    D[Network / Syslog] --> I
-    E[Applications / APIs] --> I
-    F[Threat Intelligence] --> I
-
-    I --> N[Normalization]
-    N --> C1[Correlation Engine]
-    C1 --> E1[Context & Enrichment]
-    E1 --> R[Risk Assessment]
-    R --> AI[AI-Assisted Analysis]
-
-    AI --> IR[Incident Response]
-    AI --> SOAR[Automation / Orchestration]
-    AI --> D1[Dashboards & Operations]
-```
-
-The public architecture is intentionally conceptual. Production topology, credentials, internal addressing, customer information and implementation-specific details are not published.
 
 ---
 
@@ -319,7 +324,7 @@ The Web Chat **does not replace integrated security platforms or analyst decisio
 SOC CORE is designed to connect to the security ecosystem already in place.
 
 **Vendor Agnostic**  
-The architecture does not depend on a single cloud provider or security vendor.
+The architecture is designed to accommodate heterogeneous vendors. Current response validation is Microsoft-centered; other integrations require independent verification.
 
 **Normalize Before Correlating**  
 Telemetry from different sources is transformed into a consistent security context before correlation.
@@ -410,11 +415,17 @@ Read the full [Public Disclosure & Sanitization Policy](docs/PUBLIC-DISCLOSURE-P
 | [Security Model](docs/SECURITY-MODEL.md) | Security principles for the platform itself |
 | [AI-Assisted Analysis](docs/AI-ASSISTED-ANALYSIS.md) | Responsible use of AI in security operations |
 | [Public Disclosure Policy](docs/PUBLIC-DISCLOSURE-POLICY.md) | What can and cannot be published |
+| [Capability matrix](docs/CAPABILITIES.md) | Validation scope and limitations |
+| [SOC CORE AI](docs/SOC-CORE-AI.md) | Local RAG and governance |
 | [Roadmap](ROADMAP.md) | High-level public roadmap |
 | [Changelog](CHANGELOG.md) | Changes to the public documentation project |
 | [Security Policy](SECURITY.md) | Responsible security reporting guidance |
 
 ---
+
+## Technology ecosystem
+
+The public ecosystem includes Microsoft Defender and Microsoft Sentinel, Wazuh, Suricata, Greenbone Community Edition, Nmap, VirusTotal, DeskManager, FIRST EPSS and CISA KEV. Each technology serves a distinct role; listing it does not imply full connector coverage or production certification. See the [validation matrix](docs/CAPABILITIES.md).
 
 ## Sanitized Examples
 
@@ -424,6 +435,7 @@ Reserved documentation IP ranges, invalid example domains and fabricated identit
 
 - [Example Incident](examples/sanitized-incident.json)
 - [Example Detection](examples/sanitized-detection.md)
+- [Fictional AI demonstration](examples/soc-core-ai-demo.md)
 
 ---
 
@@ -454,6 +466,10 @@ SOC CORE explores security engineering across:
 - Platform hardening
 
 ---
+
+## Intellectual property
+
+This is a public documentation repository for a proprietary project, not an open-source release of the platform. See [LICENSE](LICENSE) and [public documentation terms](TERMS.md). Third-party components retain their respective licenses.
 
 ## Project Status
 

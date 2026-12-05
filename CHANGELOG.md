@@ -2,6 +2,23 @@
 
 All notable changes to the public SOC CORE documentation project will be documented here.
 
+## 2026-12-05
+
+### Documentation and governance
+
+- Align English and Brazilian Portuguese README structure, positioning and technology inventory.
+- Add a capability validation matrix and conceptual local AI/RAG architecture.
+- Document a fictional AI demonstration and proposed public-documentation usage terms.
+- Correct roadmap status for already published sanitized detection examples; retain outstanding end-to-end SOAR validations.
+- Distinguish vendor-neutral design from Microsoft-centered response validation and redundancy from verified failover.
+- No production source code, screenshots, customer data, or runtime changes are included.
+
+## 2026-12-03
+
+### Documented
+
+- Dedicated redundancy infrastructure described in the public READMEs; no failover or recovery targets claimed.
+
 ## 2026-11-09
 
 ### Added

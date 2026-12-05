@@ -14,9 +14,34 @@ Conheça a plataforma SOC CORE e suas funcionalidades em nosso site oficial.
 
 ---
 
+**SOC CORE — Plataforma Integrada de Operações de Cibersegurança.** Plataforma orientada à integração para operações de segurança, priorização de riscos, inteligência de ameaças, análise assistida por IA local e resposta controlada a incidentes. Microsoft Defender é hoje a integração de resposta mais documentada; a neutralidade de fabricante é uma diretriz arquitetural, não uma afirmação de homologação universal. Módulos complementares ampliam as ferramentas existentes, sem alegar equivalência integral a produtos especializados.
+
+[Matriz de funcionalidades e validação](docs/CAPABILITIES.md) · [Arquitetura SOC CORE IA](docs/SOC-CORE-AI.md) · [Termos da documentação pública](TERMS.md)
+
+## Arquitetura conceitual
+
+```mermaid
+flowchart LR
+    A[Fontes de segurança autorizadas] --> I[Integração]
+    I --> N[Normalização]
+    N --> C[Correlação e enriquecimento]
+    C --> R[Priorização de risco]
+    R --> AI[IA consultiva]
+    AI --> H[Revisão humana]
+    R --> P[Políticas determinísticas e autorização]
+    P --> S[Automação controlada]
+    R --> D[Visibilidade operacional]
+```
+
+Diagrama conceitual, sem topologia real, credenciais ou detalhes de implantação. A IA não possui autoridade independente para executar respostas de impacto.
+
+---
+
 ## Por que SOC CORE
 
 Ambientes de segurança raramente dependem de um único fabricante.
+
+### Arquitetura agnóstica de infraestrutura
 
 O SOC CORE foi desenhado com uma abordagem **agnóstica de cloud, fabricante e tecnologia**, permitindo integrações por meio de:
 
@@ -206,7 +231,7 @@ A arquitetura de proteção em camadas contempla:
 
 ### Redundância da Infraestrutura
 
-O SOC CORE possui um servidor dedicado de redundância como parte de sua estratégia de resiliência operacional.
+O SOC CORE possui infraestrutura dedicada à redundância como parte da estratégia de resiliência operacional. Procedimentos de recuperação, integridade de backups e exercícios de restauração são atividades de validação distintas. A existência dessa infraestrutura não comprova failover automático, alta disponibilidade, SLA de recuperação ou RPO/RTO específicos. Topologia e configurações permanecem privadas.
 
 ### Proteção da Plataforma — Agendamento Automatizado de Verificações Antivírus
 
@@ -218,7 +243,7 @@ O SOC CORE integra o **Microsoft Defender for Endpoint para Linux** como parte d
 - Registro de execução para acompanhamento e verificação operacional.
 - Agendamento persistente após reinicializações, condicionado à disponibilidade do serviço e do equipamento.
 
-**Status de validação:** o agendamento recorrente foi configurado e o serviço de agendamento foi verificado como ativo em ambiente autorizado. A conclusão do primeiro ciclo programado ainda será verificada.
+**Status de validação:** o agendamento recorrente foi configurado e o serviço de agendamento foi verificado como ativo em ambiente autorizado. Execuções bem-sucedidas de verificações rápidas e completas foram observadas em ambiente autorizado; a efetividade e a cobertura recorrentes permanecem sujeitas ao acompanhamento operacional.
 
 > A documentação pública não divulga janelas reais de verificação, identificadores de infraestrutura, limites de recursos, exclusões de antivírus, comandos ou configurações específicas de implantação.
 
@@ -326,6 +351,45 @@ O SOC CORE explora temas como:
 - Hardening da plataforma
 
 ---
+
+## Filosofia de integração
+
+O SOC CORE atua como camada de integração, correlação e orquestração sobre tecnologias existentes. A arquitetura admite múltiplos fabricantes, porém cada integração exige validação própria de permissões, qualidade de dados, escopo e resposta. Consulte [Integrações](docs/INTEGRATIONS.md).
+
+## Ecossistema tecnológico
+
+Microsoft Defender, Microsoft Sentinel, Wazuh, Suricata, Greenbone Community Edition, Nmap, VirusTotal, DeskManager, FIRST EPSS e CISA KEV compõem o ecossistema público descrito. Cada tecnologia possui papel e maturidade distintos; a lista não implica homologação completa em produção. Consulte a [matriz de validação](docs/CAPABILITIES.md).
+
+## Documentação
+
+| Documento | Descrição |
+|---|---|
+| [Arquitetura](docs/ARCHITECTURE.md) | Modelo conceitual |
+| [Integrações](docs/INTEGRATIONS.md) | Filosofia de integração |
+| [Modelo de segurança](docs/SECURITY-MODEL.md) | Princípios de segurança |
+| [Análise assistida por IA](docs/AI-ASSISTED-ANALYSIS.md) | Uso responsável |
+| [Arquitetura SOC CORE IA](docs/SOC-CORE-AI.md) | RAG local e governança |
+| [Matriz de validação](docs/CAPABILITIES.md) | Capacidades e limites |
+| [Política de divulgação](docs/PUBLIC-DISCLOSURE-POLICY.md) | Sanitização |
+| [Roadmap](ROADMAP.md) | Evolução pública |
+| [Changelog](CHANGELOG.md) | Histórico |
+| [Política de segurança](SECURITY.md) | Divulgação responsável |
+
+## Exemplos sanitizados
+
+A pasta `examples/` contém material fictício ou sanitizado, sem informações de produção. Veja [incidente](examples/sanitized-incident.json), [detecção](examples/sanitized-detection.md) e [demonstração textual da IA](examples/soc-core-ai-demo.md).
+
+## Propriedade intelectual
+
+O repositório é a documentação pública de um projeto proprietário, não uma distribuição de código aberto da plataforma. Consulte [LICENSE](LICENSE) e [termos](TERMS.md). Componentes de terceiros mantêm suas licenças próprias.
+
+## Status do projeto
+
+Projeto em desenvolvimento ativo, com escopos de homologação distintos. A documentação não comprova certificação externa, cobertura universal nem implantação generalizada. Consulte a matriz de validação.
+
+## Aviso
+
+Referências a terceiros não implicam parceria, endosso ou certificação. Exemplos públicos têm finalidade educacional e de demonstração conceitual.
 
 ## Autor
 
