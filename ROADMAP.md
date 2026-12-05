@@ -19,7 +19,7 @@ This roadmap describes public engineering directions and intentionally avoids in
 
 ## Detection & Correlation
 
-- [ ] Publish sanitized detection examples
+- [x] Publish sanitized detection examples
 - [ ] Document cross-source correlation concepts
 - [ ] Document entity-centric correlation
 - [ ] Publish confidence and severity design notes
@@ -48,7 +48,7 @@ This roadmap describes public engineering directions and intentionally avoids in
 
 ## AI-Assisted Operations
 
-- [ ] Document AI safety guardrails
+- [x] Document AI safety guardrails
 - [ ] Publish sanitized analyst-assistance examples
 - [ ] Document deterministic validation boundaries
 - [ ] Explore explainability and auditability patterns
@@ -59,6 +59,19 @@ This roadmap describes public engineering directions and intentionally avoids in
 - [ ] Document secret-management patterns
 - [ ] Document rate limiting and DoS resilience
 - [ ] Document backup and recovery principles
+
+## Validation and public positioning
+
+- [x] Publish a capability and validation matrix
+- [x] Document the local AI/RAG architecture and safety boundaries
+- [x] Publish a clearly labeled fictional AI analyst-assistance scenario
+- [ ] Validate a fresh SHA-256 event through the complete unattended workflow
+- [ ] Validate qualifying ransomware containment end-to-end within authorized scope
+- [ ] Validate disaster recovery and failover separately
+- [ ] Verify additional EDR response adapters independently
+- [ ] Align institutional website and search metadata with public documentation
+- [ ] Prepare an isolated synthetic-data AI demonstration environment (no production access)
+- [ ] Evaluate SOC CORE Endpoint Protection in an authorized lab
 
 ## Community
 
