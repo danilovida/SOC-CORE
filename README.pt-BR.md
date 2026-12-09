@@ -18,7 +18,9 @@ Conheça a plataforma SOC CORE e suas funcionalidades em nosso site oficial.
 
 Ambientes de segurança raramente dependem de um único fabricante.
 
-O SOC CORE foi desenhado com uma abordagem **agnóstica de cloud, fabricante e tecnologia**, permitindo integrações por meio de:
+O SOC CORE foi desenhado com uma arquitetura **multicloud, híbrida, agnóstica de fabricante e tecnologia**, adaptável a ambientes locais, nuvens públicas e privadas e serviços SaaS. A organização mantém a liberdade de escolher suas soluções de segurança, conforme a viabilidade técnica de integração.
+
+As integrações podem utilizar:
 
 - APIs REST
 - Webhooks
@@ -124,103 +126,17 @@ O IDS/IPS segue a abordagem integration-first do SOC CORE e pode operar como uma
 
 ---
 
-### Active Response — Contenção Automatizada de Ameaças
+### Resposta a Incidentes e SOAR
 
-O SOC CORE possui a capacidade **Active Response**, conectando detecção de intrusão na rede, validação por inteligência de ameaças e aplicação de controles de proteção nos endpoints por meio de um fluxo auditável.
+O SOC CORE oferece recursos de orquestração, automação e resposta a incidentes, incluindo investigação, enriquecimento de ameaças, contenção autorizada de endpoints e proteção baseada em indicadores de comprometimento. As ações dependem das integrações disponíveis, das permissões e das políticas da organização.
 
-**Fluxo conceitual de resposta:**
+### Proteção de Endpoints e Antivírus
 
-```mermaid
-flowchart LR
-    IDS[Detecção de segurança autorizada] --> TI[Enriquecimento de inteligência]
-    TI --> POLICY{Avaliação de risco e segurança}
-    POLICY -->|Ação autorizada| MDE[Controle de segurança de endpoint]
-    POLICY -->|Requer análise| MON[Revisão humana e preservação de evidências]
-    MDE --> AUDIT[Registro de auditoria]
-```
+O SOC CORE integra soluções de antivírus, EPP, EDR e XDR escolhidas pelo cliente, respeitando o ambiente existente, o licenciamento e os recursos disponíveis. A plataforma pode consolidar alertas, apoiar investigações e orquestrar ações de resposta autorizadas, sem exigir a adoção de um fabricante específico.
 
-- As detecções podem ser enriquecidas com reputação externa e inteligência contextual de ameaças.
-- As decisões automatizadas seguem **limiares internos de risco, validações e controles de exclusão**. Os critérios exatos de produção não são publicados.
-- Quando suportado e autorizado, indicadores de IP público podem ser aplicados pelo **Microsoft Defender for Endpoint**, respeitando permissões e propagação das políticas.
-- Prazo dos indicadores, duplicidades, ações conflitantes, exclusões de endereços privados e listas de exceção seguem políticas internas de resposta.
-- Decisões e resultados são registrados para auditoria. Pontuações de inteligência representam risco, não comprovação de comprometimento.
-- Indicadores de endpoint não equivalem a bloqueios no perímetro da rede. Ações automáticas exigem validação e autorização organizacional.
+### Segurança e Resiliência da Plataforma
 
-### SOAR — Defesa Automatizada contra Força Bruta e Isolamento de Dispositivos
-
-O SOC CORE amplia o Active Response com fluxos de **Security Orchestration, Automation and Response (SOAR)** para dois cenários distintos de contenção:
-
-- **Proteção contra força bruta:** correlaciona falhas recorrentes de autenticação e alertas de segurança, enriquece indicadores elegíveis de IP público com inteligência de ameaças e aplica bloqueio automatizado de indicadores autorizados quando os critérios de confiança e segurança são atendidos. Casos ambíguos ou de baixa confiança seguem para análise humana.
-- **Isolamento autônomo de endpoints:** em incidentes que atendem aos critérios configurados de autorização e validação, orquestra o isolamento de dispositivos por meio do **Microsoft Defender for Endpoint (MDE)** para conter possíveis comprometimentos e reduzir o risco de movimentação lateral. A integração contempla rastreabilidade das ações e vínculo auditável entre incidente e chamado, quando suportado.
-- **Segurança e governança:** escopo restrito de ativos, validação de identidade do dispositivo, permissões, exceções, prevenção de ações duplicadas, verificação do estado da resposta e registro dos resultados. O isolamento é uma medida de alto impacto, sujeita à política de autorização da organização, supervisão humana e procedimentos de recuperação.
-- **Escopo de implantação:** a automação de isolamento foi exercitada em **escopo restrito e autorizado de homologação**; isso não representa isolamento autônomo indiscriminado em toda a infraestrutura nem garante isolamento para todo evento suspeito.
-
-Os controles são distintos: o **bloqueio de indicadores IP** não equivale a um bloqueio em todo o perímetro de rede, enquanto o **isolamento de endpoint** se limita aos dispositivos elegíveis e autorizados. Sinais de detecção e inteligência orientam a análise de risco, mas não comprovam, isoladamente, um comprometimento.
-
-> Esta documentação apresenta apenas as capacidades em alto nível. Gatilhos exatos, limiares de confiança, listas de exceção, identidades dos dispositivos, detalhes de rede, credenciais e playbooks operacionais permanecem privados.
-
-**Evolução de engenharia:** aprimoramento contínuo da integração controlada com gestão de incidentes e análise humana em situações ambíguas; estado de implantação, horários e detalhes internos permanecem privados.
-
-> **Nota de segurança pública:** Não são divulgados IPs de produção, identidades, dados do tenant, credenciais, regras exatas de detecção ou caminhos privados de implantação. Bloqueios automáticos exigem autorização da organização e manutenção criteriosa das exceções.
-
-### SOAR — Proteção de Arquivos por Indicadores SHA-256 (novembro de 2026)
-
-O SOC CORE incorporou um **fluxo de resposta por hash de arquivo**, integrando **Microsoft Defender for Endpoint**, inteligência de ameaças do **VirusTotal** e gestão de incidentes no **DeskManager**.
-
-**Fluxo conceitual:**
-
-```mermaid
-flowchart LR
-    DET[Alerta de arquivo no Defender] --> HASH[Extração da evidência SHA-256]
-    HASH --> TI[Correlação com inteligência de ameaças]
-    TI --> GATE{Critérios e escopo autorizados?}
-    GATE -->|Elegível| BLOCK[Indicador de bloqueio restrito no Defender]
-    GATE -->|Ambíguo| REVIEW[Revisão do analista]
-    BLOCK --> TICKET[Chamado na gestão de incidentes]
-    BLOCK --> AUDIT[Auditoria e reversão]
-```
-
-- **Classificação baseada em evidências:** correlaciona evidências de arquivos dos alertas do Defender com reputação VirusTotal; a quantidade de detecções, isoladamente, não comprova ameaça nem autoriza bloqueio.
-- **Bloqueio por indicador com escopo restrito:** cria indicadores de bloqueio de hash no Microsoft Defender for Endpoint somente em grupo de endpoints autorizado para homologação. Servidores de infraestrutura e o parque geral de produção permanecem **fora do escopo atual**.
-- **Chamados e auditoria:** abertura de chamado vinculada a um indicador confirmado foi homologada, incluindo informações de contexto, rastreabilidade e orientação à equipe de segurança.
-- **Controles de segurança:** prevenção de duplicidades, estados persistentes de ações, desligamento emergencial de novas escritas e reversão controlada dos indicadores criados pelo fluxo.
-- **Situação em 09/11/2026:** extração de SHA-256 e consulta ao VirusTotal testadas com arquivo inofensivo EICAR; criação de indicador restrito no Defender, abertura de chamado e exclusão do indicador comprovadas individualmente. O orquestrador agendado foi instalado, inicializado e executou um primeiro ciclo sem novas evidências elegíveis. **Ainda falta validar um novo evento percorrendo automaticamente todas as etapas** antes de ampliar a implantação.
-
-> A documentação pública omite hashes reais, IDs de chamados e incidentes, nomes de dispositivos, grupos específicos da organização, critérios internos de autorização, credenciais e configurações de produção.
-
-#### Contenção de ransomware e proteção de servidores (novembro de 2026)
-
-O fluxo SOAR de contenção de endpoints evoluiu da homologação restrita para o **monitoramento agendado, condicionado por políticas de segurança**, em um escopo explicitamente autorizado de dispositivos do Service Desk. O primeiro ciclo em produção terminou com sucesso, sem ocorrência elegível para isolamento. A abertura de chamado e o isolamento de um incidente real de ransomware que atenda aos critérios ainda **não foram validados de ponta a ponta em produção**.
-
-A arquitetura de proteção em camadas contempla:
-
-- **Filtro rigoroso de ransomware:** os alertas do Microsoft Defender for Endpoint precisam atender a critérios de severidade, classificação de ameaça, identidade do equipamento e evidências maliciosas independentes de processo e arquivo. O fluxo exige evidências recentes e revalida o estado atual do alerta antes de solicitar ações de impacto.
-- **Escopo de ativos restrito:** os IDs dos dispositivos são conferidos com uma lista autorizada; identidade, sistema operacional, saúde do agente e registros ambíguos são avaliados antes da contenção.
-- **Exclusão de servidores:** o projeto inclui uma barreira independente adicional contra isolamento de servidores, com escopo de autorização fixo e verificação de indicadores de função de servidor. A proteção adicional é uma etapa de endurecimento e só deve ser considerada operacional após instalação e validação do executor atualizado.
-- **Integração com o Service Desk:** em evento elegível, o fluxo foi projetado para abrir um chamado normal pelo sistema de gestão de incidentes **antes** de solicitar isolamento ao Microsoft Defender. Falha ou incerteza na abertura impede a solicitação de isolamento.
-- **Prevenção de duplicidades e auditoria:** correlação de incidentes e estados persistidos evitam novas tentativas automáticas às cegas; a aceitação da API Microsoft é registrada separadamente da confirmação da conclusão da ação.
-- **Proteção do servidor SOC Linux:** o Microsoft Defender for Endpoint para Linux já oferece proteção ativa em tempo real e monitoramento comportamental no servidor do SOC. Um monitor separado de alertas e abertura de chamados foi preparado para detecções graves, **sem isolamento automático do servidor**. Sua ativação é verificada separadamente.
-
-**Limite operacional:** o isolamento automático fica restrito aos endpoints elegíveis e autorizados; servidores de infraestrutura e o servidor do SOC não são alvos previstos. Os controles reduzem riscos, mas não eliminam falsos positivos nem garantem sucesso da contenção. Identidades, regras exatas, credenciais, chamados e detalhes de implantação não são publicados.
-
-
-### Redundância da Infraestrutura
-
-O SOC CORE possui um servidor dedicado de redundância como parte de sua estratégia de resiliência operacional.
-
-### Proteção da Plataforma — Agendamento Automatizado de Verificações Antivírus
-
-O SOC CORE integra o **Microsoft Defender for Endpoint para Linux** como parte das práticas de autoproteção e hardening operacional da plataforma.
-
-- Verificações rápidas (Quick Scan) recorrentes e verificações completas (Full Scan) periódicas, com agendamento configurável para evitar duplicidade de verificações programadas.
-- Operação com controle de recursos, preservando as proteções existentes de processamento e memória.
-- Manutenção antivírus programada sem desativar a proteção em tempo real ou a detecção e resposta de endpoints (EDR).
-- Registro de execução para acompanhamento e verificação operacional.
-- Agendamento persistente após reinicializações, condicionado à disponibilidade do serviço e do equipamento.
-
-**Status de validação:** o agendamento recorrente foi configurado e o serviço de agendamento foi verificado como ativo em ambiente autorizado. A conclusão do primeiro ciclo programado ainda será verificada.
-
-> A documentação pública não divulga janelas reais de verificação, identificadores de infraestrutura, limites de recursos, exclusões de antivírus, comandos ou configurações específicas de implantação.
+A plataforma incorpora práticas de proteção, avaliação de vulnerabilidades, manutenção e resiliência operacional. As tecnologias, configurações e condições operacionais permanecem privadas.
 
 ---
 
@@ -232,7 +148,7 @@ Entre as funcionalidades estão:
 
 - correlação de identificadores de vulnerabilidades (**CVEs**) entre fontes suportadas, preservando a origem das evidências;
 - enriquecimento com **CVSS**, pontuações **FIRST EPSS** e catálogo **CISA Known Exploited Vulnerabilities (KEV)**;
-- classificação explicável em **prioridades P1–P4**, com validação do analista antes de decisões de remediação;
+- classificação explicável em **prioridades prioridades baseadas em risco, com validação do analista antes de decisões de remediação;
 - associação entre CVEs e ativos afetados quando a fonte disponibiliza referências confiáveis dos dispositivos, inclusive múltiplos ativos por vulnerabilidade;
 - dashboard interativo com filtros por fonte, prioridade, CVE e presença no catálogo de exploração conhecida;
 - rotinas agendadas de enriquecimento e atualização do painel, com cache, recuperação de execução e validação dos relatórios de origem;
