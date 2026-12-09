@@ -34,7 +34,7 @@ Organizations operate across combinations of:
 
 ### Infrastructure-Agnostic Architecture
 
-SOC CORE follows a **cloud, vendor and technology-agnostic design philosophy**.
+SOC CORE follows a **multicloud, hybrid, vendor- and technology-agnostic design philosophy**, adaptable to on-premises infrastructure, public and private clouds, and SaaS environments. Customers retain the freedom to select their security solutions, subject to integration feasibility.
 
 Integrations may be implemented through mechanisms such as:
 
@@ -108,7 +108,7 @@ The CASB capability follows the same SOC CORE integration principle: **governanc
 
 ### Network Exposure & Port Scanning
 
-SOC CORE also supports **network exposure assessment through Nmap-based port scanning** as part of its security visibility capabilities.
+SOC CORE also supports **network exposure assessment through authorized port scanning** as part of its security visibility capabilities.
 
 This capability can be used to identify:
 
@@ -143,103 +143,17 @@ IDS/IPS follows SOC CORE's integration-first approach and can operate as a nativ
 
 ---
 
-### Active Response — Automated Threat Containment
+### Incident Response and SOAR
 
-SOC CORE includes an **Active Response** capability that connects network intrusion detection, threat intelligence validation and endpoint security enforcement through an auditable workflow.
+SOC CORE provides security orchestration, automation and incident response capabilities, including investigation, threat enrichment, authorized endpoint containment and indicator-based protection. Actions depend on supported integrations, permissions and organizational policies.
 
-**Conceptual response flow:**
+### Endpoint and Antivirus Protection
 
-```mermaid
-flowchart LR
-    IDS[Authorized security detection] --> TI[Threat intelligence enrichment]
-    TI --> POLICY{Risk and safety policy evaluation}
-    POLICY -->|Approved action| MDE[Endpoint security control]
-    POLICY -->|Review required| MON[Analyst review and evidence retention]
-    MDE --> AUDIT[Audit record]
-```
+SOC CORE integrates customer-selected antivirus, EPP, EDR and XDR solutions, respecting existing environments, licensing and available capabilities. The platform can consolidate alerts, support investigations and orchestrate authorized response actions without requiring a specific vendor.
 
-- Network detections can be enriched with external reputation and contextual threat intelligence.
-- Automated response decisions are governed by **internal risk thresholds, validation checks and exclusion controls**. Specific production criteria are intentionally not published.
-- Where supported and authorized, eligible public IP indicators can be enforced through **Microsoft Defender for Endpoint**, subject to permissions and platform policy propagation.
-- Indicator lifetime, duplicate handling, conflicting actions, private-address exclusions and allowlists are evaluated under internal response policies.
-- Decisions and action outcomes are recorded for auditability. Intelligence scores indicate risk, not proven compromise.
-- Endpoint indicator enforcement is distinct from network-perimeter filtering. Automated actions require validation and organizational authorization.
+### Platform Security and Resilience
 
-### SOAR — Automated Brute-Force Defense and Device Isolation
-
-SOC CORE extends Active Response with **Security Orchestration, Automation and Response (SOAR)** workflows for two distinct containment scenarios:
-
-- **Brute-force protection:** correlate repeated authentication failures and relevant security alerts, enrich eligible public-IP indicators with threat intelligence, and automatically apply authorized indicator-based blocking when predefined confidence and safety checks are satisfied. Low-confidence and ambiguous cases remain subject to analyst review.
-- **Autonomous endpoint isolation:** for incidents that meet configured authorization and validation criteria, orchestrate device isolation through **Microsoft Defender for Endpoint (MDE)** to contain suspected compromise and reduce lateral-movement risk. The integration includes action tracking and an auditable incident/ticket linkage where supported.
-- **Safety and governance:** enforce restricted target scope, device identity checks, permissions, exclusions, duplicate-action prevention, response-state verification and documented outcomes. Isolation is a consequential response that must be authorized by organizational policy; analysts retain oversight and recovery procedures.
-- **Deployment scope:** device-isolation automation has been exercised in a **restricted, authorized validation scope**; this documentation does not imply fleet-wide autonomous enforcement or guarantee that every suspicious event results in isolation.
-
-These response paths are separate: **IP-indicator blocking** does not imply full network perimeter blocking, and **endpoint isolation** is applied only to eligible, authorized devices. Detection and intelligence signals support risk-based decisions but do not alone prove compromise.
-
-> Only high-level capabilities are disclosed. Exact triggers, confidence thresholds, allowlists, device identities, network details, credentials and operational playbooks remain private.
-
-**Engineering direction:** Continue improving controlled incident-management integration and human review for ambiguous cases; deployment status, timing and internal implementation details are maintained privately.
-
-> **Public security note:** This section intentionally excludes production IP addresses, identities, tenant details, credentials, exact detection rules and private deployment paths. Automatic blocking requires organizational authorization and carefully maintained exclusions.
-
-### SOAR — SHA-256 File Indicator Protection (November 2026)
-
-SOC CORE has added a **file-hash response workflow** integrating **Microsoft Defender for Endpoint**, **VirusTotal** threat intelligence and **DeskManager** incident management.
-
-**Conceptual workflow:**
-
-```mermaid
-flowchart LR
-    DET[Defender file alert] --> HASH[SHA-256 evidence extraction]
-    HASH --> TI[Threat intelligence correlation]
-    TI --> GATE{Policy and scope checks}
-    GATE -->|Eligible| BLOCK[Scoped Defender file indicator]
-    GATE -->|Ambiguous| REVIEW[Analyst review]
-    BLOCK --> TICKET[Incident-management ticket]
-    BLOCK --> AUDIT[Audit and rollback controls]
-```
-
-- **Evidence-driven classification:** correlates file evidence from Defender alerts with VirusTotal reputation; a detection ratio alone does not establish maliciousness or authorize enforcement.
-- **Scoped indicator enforcement:** creates file-hash block indicators through Microsoft Defender for Endpoint only for a restricted, approved endpoint group. Infrastructure servers and the broader production fleet are **outside the current validation scope**.
-- **Ticket and audit integration:** successfully validated creation of an incident-management ticket linked to a confirmed indicator, with contextual details for investigation and traceability.
-- **Safety controls:** duplicate handling, persistent action tracking, an emergency stop for new writes and controlled rollback of indicators created by this workflow.
-- **Validation status (November 9, 2026):** SHA-256 extraction and VirusTotal enrichment were tested with a harmless EICAR test file; creation of a scoped Microsoft Defender block indicator, ticket opening and indicator deletion were verified independently. Scheduled orchestration was installed, initialized and completed an initial cycle without new eligible evidence. **A fresh event traversing every step automatically remains to be validated** before broad deployment.
-
-> Public documentation omits real hashes, ticket and incident IDs, endpoint names, organization-specific group names, internal authorization criteria, credentials and production configuration.
-
-#### Ransomware containment safeguards and server protection (November 2026)
-
-The SOAR endpoint-containment workflow has progressed from restricted validation to **scheduled, policy-gated monitoring** for an explicitly authorized Service Desk endpoint scope. Its first production monitoring cycle completed successfully; no eligible ransomware containment was triggered during that observed cycle. End-to-end ticket creation and isolation for a real qualifying ransomware incident remain **unverified in production**.
-
-The defense-in-depth workflow includes:
-
-- **High-confidence ransomware filtering:** Microsoft Defender for Endpoint alerts must satisfy severity, threat classification, device-identity and malicious process/file evidence requirements. Recent independent evidence and revalidation of the current alert state are used before requesting a consequential action.
-- **Restricted target eligibility:** device IDs are checked against an approved endpoint scope; device identity, operating system, agent health and ambiguous identity records are evaluated before containment.
-- **Server exclusion:** the endpoint-isolation design includes an additional independent server safety fence using a fixed authorization scope and server-role indicators. This safeguard is documented as a deployment hardening step; it should only be considered operational once the updated executor is installed and verified.
-- **Service Desk integration:** for a qualifying event, the workflow is designed to create a normal incident ticket using the existing incident-management integration **before** submitting a Microsoft Defender isolation request. Failure or uncertainty during ticket creation stops the isolation request.
-- **Idempotency and audit trail:** incident correlation and persistent action states prevent blind automatic retries; a Microsoft API acknowledgement is tracked separately from confirmed action completion.
-- **Linux SOC server protection:** Microsoft Defender for Endpoint for Linux provides active real-time and behavioral protection on the SOC platform host. A separate alert-to-ticket monitor is prepared for critical detections, with **no automatic server isolation**. Its deployment state is verified separately.
-
-**Operational boundary:** automatic isolation is limited to eligible authorized endpoints; infrastructure servers and the SOC platform host are not intended targets. Security controls reduce risk but do not eliminate false positives or guarantee containment success. Production identities, exact rules, secrets, tickets and deployment details are not published.
-
-
-### Infrastructure Redundancy
-
-SOC CORE has a dedicated redundancy server as part of its operational resilience strategy.
-
-### Platform Protection — Automated Antivirus Scan Scheduling
-
-SOC CORE integrates **Microsoft Defender for Endpoint for Linux** as part of its platform self-protection and operational hardening practices.
-
-- Recurring quick scans and periodic full scans, with configurable scheduling to avoid duplicate scheduled scans.
-- Resource-aware operation that preserves existing processing and memory safeguards.
-- Scheduled antivirus maintenance without disabling real-time protection or endpoint detection and response (EDR).
-- Execution logging to support operational review and verification.
-- Persistent scheduling across system restarts, subject to service and host availability.
-
-**Validation status:** the recurring schedule has been configured and its scheduling service verified as active in an authorized environment. Completion of the first scheduled scan cycle remains to be verified.
-
-> Public documentation excludes actual scan windows, infrastructure identifiers, resource limits, antivirus exclusions, commands and deployment-specific configurations.
+The platform incorporates security protection, vulnerability assessment, maintenance and operational resilience practices. Technologies, configurations and operational conditions remain private.
 
 ---
 
@@ -277,7 +191,7 @@ Its operational capabilities include:
 
 - correlating vulnerability identifiers (CVEs) across supported sources while retaining evidence provenance;
 - enriching findings with **CVSS**, **FIRST EPSS** exploitation likelihood scores and the **CISA Known Exploited Vulnerabilities (KEV)** catalog;
-- applying explainable **P1–P4 triage priorities**, with analyst validation required before remediation decisions;
+- applying explainable risk-based triage priorities, with analyst validation required before remediation decisions;
 - associating CVEs with affected assets when the source provides reliable device references, including multiple devices per finding;
 - an interactive dashboard with filtering by source, priority, CVE and known-exploitation status;
 - scheduled, recoverable enrichment and dashboard refresh workflows, using cached results and validation of incoming reports;
