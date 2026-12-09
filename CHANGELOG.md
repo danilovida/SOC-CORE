@@ -6,33 +6,18 @@ All notable changes to the public SOC CORE documentation project will be documen
 
 - Implemented dedicated security assessment capabilities to strengthen AI system protection. Technical implementation details remain private.
 
+## 2026-12-09 — Public documentation review
+
+- Clarified vendor-neutral security capabilities and customer-selected protection solutions.
+- Generalized operational descriptions to preserve confidentiality.
+
 ## 2026-11-09
 
-### Added
-
-- Public documentation of the **SOAR SHA-256 file-indicator protection workflow** integrating Microsoft Defender for Endpoint, VirusTotal and DeskManager.
-- Scoped file-indicator blocking, auditability, duplicate prevention, emergency stop and controlled rollback.
-- Verified individual EICAR-based validation steps: file evidence collection, threat-intelligence enrichment, Defender indicator creation and deletion, and incident-management ticket creation.
-- Scheduled orchestration initialized and tested for a cycle with no new eligible evidence; **full unattended end-to-end handling of a fresh event remains pending validation**.
-
-### Security
-
-- Restricted validation scope excludes servers and the general production endpoint fleet.
-- No real indicators, endpoints, incident identifiers, customer data, secrets or enforcement thresholds published.
+- Documented automated threat containment, file-indicator protection and incident-management integration at a conceptual level.
 
 ## 2026-11-05
 
-### Documented
-
-- SOAR-based **automated brute-force protection** using correlation, threat intelligence validation and policy-controlled IP indicator blocking.
-- **Autonomous endpoint isolation** via Microsoft Defender for Endpoint in a restricted, authorized validation scope.
-- Safety controls, incident/action audit trails, and incident-to-ticket traceability where supported.
-- Clear separation between endpoint isolation, endpoint IP-indicator enforcement and perimeter firewall blocking.
-- Updated English and Brazilian Portuguese READMEs without publishing sensitive production logic or configurations.
-
-### Security
-
-- Documentation describes restricted rollout, authorization boundaries and human oversight; it does not assert fleet-wide deployment.
+- Documented authentication threat defense and endpoint containment capabilities, subject to authorization and supported integrations.
 
 ## 2026-10-06
 
