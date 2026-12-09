@@ -313,6 +313,12 @@ The Web Chat **does not replace integrated security platforms or analyst decisio
 
 ---
 
+### AI Security
+
+SOC CORE has implemented dedicated security assessment capabilities to strengthen the protection of its artificial intelligence systems. Technical implementation details remain private.
+
+---
+
 ## Design Principles
 
 **Integration First**  
