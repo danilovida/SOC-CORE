@@ -2,6 +2,10 @@
 
 All notable changes to the public SOC CORE documentation project will be documented here.
 
+## 2026-12-09
+
+- Implemented dedicated security assessment capabilities to strengthen AI system protection. Technical implementation details remain private.
+
 ## 2026-11-09
 
 ### Added
