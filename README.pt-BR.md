@@ -268,6 +268,12 @@ O Web Chat **não substitui as plataformas de segurança integradas nem a decis�
 
 ---
 
+### Segurança de Inteligência Artificial
+
+O SOC CORE implantou recursos dedicados de avaliação de segurança para fortalecer a proteção de seus sistemas de inteligência artificial. Os detalhes técnicos da implementação permanecem privados.
+
+---
+
 ## Princípios de Projeto
 
 - Integração em primeiro lugar
