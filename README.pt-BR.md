@@ -184,6 +184,23 @@ O Web Chat **não substitui as plataformas de segurança integradas nem a decis�
 
 ---
 
+### SOC CORE AGENT — IA agêntica para cibersegurança
+
+O **SOC CORE AGENT** é um agente de inteligência artificial especializado em Segurança da Informação, desenvolvido para apoiar operações de segurança, investigação, análise de ameaças e tomada de decisão.
+
+Suas principais capacidades incluem:
+
+- inteligência artificial especializada em cibersegurança;
+- raciocínio baseado em evidências;
+- aprendizado operacional contínuo e retenção de conhecimento;
+- avaliação automatizada de desempenho e feedback;
+- autonomia operacional controlada;
+- governança e segurança por design.
+
+Os detalhes técnicos, tecnologias utilizadas, mecanismos internos e configurações operacionais são mantidos em caráter privado.
+
+---
+
 ### Segurança de Inteligência Artificial
 
 O SOC CORE implantou recursos dedicados de avaliação de segurança para fortalecer a proteção de seus sistemas de inteligência artificial. Os detalhes técnicos da implementação permanecem privados.

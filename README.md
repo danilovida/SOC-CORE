@@ -227,6 +227,23 @@ The Web Chat **does not replace integrated security platforms or analyst decisio
 
 ---
 
+### SOC CORE AGENT — Agentic Cybersecurity AI
+
+**SOC CORE AGENT** is a specialized cybersecurity AI agent designed to support security operations, investigations, threat analysis and decision-making.
+
+Its core capabilities include:
+
+- specialized cybersecurity intelligence;
+- evidence-based reasoning;
+- continuous operational learning and knowledge retention;
+- automated performance evaluation and feedback;
+- controlled operational autonomy;
+- governance and security by design.
+
+Technical architecture, underlying technologies, internal mechanisms and operational configurations remain private.
+
+---
+
 ### AI Security
 
 SOC CORE has implemented dedicated security assessment capabilities to strengthen the protection of its artificial intelligence systems. Technical implementation details remain private.
